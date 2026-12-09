@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c6bjthl5ihd54"]
+
+[ext_resource type="Script" uid="uid://bjsqb5e8bfwyo" path="res://camera_3d.gd" id="1_3253y"]
+[ext_resource type="Script" uid="uid://c4rdv3isohmpv" path="res://pose_reciever.gd" id="1_nxogm"]
+[ext_resource type="Script" uid="uid://dvpc8v1iabfkf" path="res://skeleton_wiew.gd" id="3_u3cyc"]
+[ext_resource type="Script" uid="uid://dmwls5sybcum6" path="res://h_box_container.gd" id="4_m7jmp"]
+[ext_resource type="Script" uid="uid://b0hh2a7em3tcq" path="res://h_box_container_2.gd" id="5_y2354"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k6d3f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h6de3"]
+
+[node name="Node3D" type="Node3D" unique_id=1180917510]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1821082534]
+transform = Transform3D(10.819639, 0, -0.0675572, 0, 0.07, 0, 0.08833461, 0, 8.274724, 0.175, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=403797047]
+shape = SubResource("BoxShape3D_k6d3f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2137383390]
+mesh = SubResource("BoxMesh_h6de3")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=564849656]
+transform = Transform3D(0.84078026, 0.34085017, -0.42060652, -0.023753487, 0.79939824, 0.6003318, 0.5408553, -0.4947561, 0.6802144, -2.8546388, 3.2035859, 4.8937664)
+script = ExtResource("1_3253y")
+
+[node name="PoseReciever" type="Node3D" parent="." unique_id=1478139257]
+script = ExtResource("1_nxogm")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="PoseReciever" unique_id=1224324278]
+
+[node name="SkeletonWiew" type="Node3D" parent="." unique_id=1230708247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7020187, 0)
+script = ExtResource("3_u3cyc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1910386394]
+transform = Transform3D(-0.60514635, 0.48204818, -0.6335832, -0.5796822, 0.2786926, 0.7657018, 0.5456799, 0.8306383, 0.1107849, -4.9159045, 2.243297, 2.1579614)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=564104148]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=790341268]
+offset_right = 127.0
+offset_bottom = 40.0
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/VBoxContainer" unique_id=1305330828]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/PanelContainer2" unique_id=2126787669]
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("4_m7jmp")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1122767578]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+color = Color(1, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1588778818]
+layout_mode = 2
+text = "Disconnected"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/VBoxContainer" unique_id=2018419434]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/PanelContainer" unique_id=2038151042]
+layout_mode = 2
+script = ExtResource("5_y2354")
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/PanelContainer/HBoxContainer2" unique_id=2119011116]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer/PanelContainer/HBoxContainer2" unique_id=2050894380]
+layout_mode = 2
+text = "Copy patient URL"

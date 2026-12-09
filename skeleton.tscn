@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0lc61cy6n4b8"]
+
+[sub_resource type="GDScript" id="GDScript_rie6r"]
+script/source = "extends Skeleton3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var server = UDPServer.new()
+	server.listen(server.get_local_port())
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Skeleton3D" type="Skeleton3D" unique_id=1145130461]
+script = SubResource("GDScript_rie6r")
